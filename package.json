@@ -1,5 +1,5 @@
 {
-  "name": "@local/dsh-abcdefed",
+  "name": "@local/dsh-user-agents",
   "version": "1.0.0",
   "private": true,
   "description": "Workspace-level switch and status capsule for user-level ~/.dsh/AGENTS.md injection",

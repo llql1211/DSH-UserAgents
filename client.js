@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-abcdefed',
+  id: '@local/dsh-user-agents',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -68,7 +68,7 @@ window.__ModuleLoader__.load({
             'capsule.title': '当前工作区是否注入用户级 AGENTS.md。使用 /user-agents on、off 或 status 切换与查看。',
           },
         }))
-        ctx.slots.inject(NS, () => ctx.slots.register({
+        ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
           name: 'conversation.composer.dock',
           id: 'user-agents-status',
           order: 2,

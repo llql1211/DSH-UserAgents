@@ -21,6 +21,7 @@
 
 ### Fixed
 
+- 修复状态胶囊不显示的问题：`ctx.slots.inject` 误传了 locale 命名空间而非目标 slot 名称，导致胶囊组件从未注册到输入框下方的状态栏。
 - 修复 `/user-agents on/off` 切换时因状态提示消息缺少 `surfaceOp` 标记导致的命令执行报错。
 
 ### Added
@@ -31,5 +32,6 @@
 
 ### Changed
 
+- 插件包名由 `@local/dsh-abcdefed` 改为 `@local/dsh-user-agents`，与仓库名保持一致；已安装的配置同步更新。
 - `README.md` 改为中文，便于中文用户阅读。
 - `/user-agents on/off/status` 的作用域从当前会话改为当前工作区；项目级指令仍不受影响。
