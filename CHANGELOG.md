@@ -1,0 +1,35 @@
+<!--
+维护规则：
+- 本文件遵循 Keep a Changelog 1.1.0 与 Semantic Versioning 2.0.0。
+- [未发布] 在最上面；已发布版本按新到旧排列，必须带日期（YYYY-MM-DD）。
+- 只记录用户可见的改动，分组为 Added / Changed / Deprecated / Removed / Fixed / Security，只显示非空分组。
+- 发布时：把 [未发布] 改为"[X.Y.Z] - 日期"，再在最上面新建空的 [未发布]，并补版本对比链接。
+- 因严重 bug 撤下的版本标 [YANKED]，不要删掉条目。
+- 版本号不带 v，git tag 带 v；compare 链接里的版本号与实际 tag 名逐字一致。
+- fork 仓库（可选）：用 +fork.N 时，N 是构建元数据，不参与优先级比较；换上游基线时 N 重置为 1。
+- fork 仓库（可选）：改动被上游收录后，原条目加删除线并注明收录版本、日期、PR 号；可加「上游收录情况」小节汇总。
+-->
+
+# Changelog
+
+本文件记录本项目所有用户可见的重要改动。
+
+格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
+本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
+
+## [未发布]
+
+### Fixed
+
+- 修复 `/user-agents on/off` 切换时因状态提示消息缺少 `surfaceOp` 标记导致的命令执行报错。
+
+### Added
+
+- 新增 `CHANGELOG.md`，集中记录用户可见改动。
+- 开关改为工作区级并通过 Host 存储域持久化，同一工作区的新会话与重启后均保留设置。
+- 输入框下方新增状态胶囊，显示当前工作区的用户级 AGENTS.md 注入状态。
+
+### Changed
+
+- `README.md` 改为中文，便于中文用户阅读。
+- `/user-agents on/off/status` 的作用域从当前会话改为当前工作区；项目级指令仍不受影响。

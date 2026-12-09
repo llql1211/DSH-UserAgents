@@ -1,0 +1,3 @@
+- insert:
+    - id: user-agents-switch
+      name: '@local/dsh-abcdefed'

@@ -1,0 +1,59 @@
+# DSH-UserAgents
+
+一个仅作用于 DSH Host 的 bundle，为**当前工作区**提供用户级 `~/.dsh/AGENTS.md`
+指令注入的开关，并在输入框下方显示状态胶囊，而无需修改 DSH 本身。
+
+## 用法
+
+在对话输入框中输入：
+
+- `/user-agents off` —— 停止向**当前工作区**注入 `~/.dsh/AGENTS.md` 和
+  `~/.agents/AGENTS.md`。
+- `/user-agents on` —— 恢复当前工作区的注入。
+- `/user-agents status` —— 查看当前工作区的状态。
+
+该命令运行在 UI 命令平面（command plane）；命令文本及其回复不会发送给模型。
+项目级 `AGENTS.md` / `CLAUDE.md` 的加载不受影响。
+
+开关按工作区持久化：同一工作区的新会话、以及 Harness 重启后都会沿用该设置。
+工作区以会话记录的项目目录（`session.header.cwd`）为标识。
+
+输入框下方的胶囊显示当前工作区的状态；鼠标悬停可看到切换命令提示。
+胶囊只负责显示，切换仍通过 `/user-agents` 命令完成。
+
+## 工作原理
+
+随 DSH 分发的 `@deepseek-ai/dsh-agent-instructions` 加载器会组装一条持久化的
+基线消息，其中包含两条链：用户全局链和项目链。本 bundle 注册了一个最外层的
+`agent/pre-step` 瀑布监听器，从新准入的指令消息中移除用户全局部分及其对账记录。
+
+开关状态保存在 DSH 的 Host 存储域（domain `user-agents-status`，默认文件
+`~/.dsh/storages/user-agents-status.json`）中，按工作区目录的哈希作为键，
+记录里同时保存可读的 `path` 便于检查，因此重启后仍可恢复。切换时，斜杠命令还会通过 Session surface
+替换改写已提交的指令消息，使之前的用户全局内容也不再到达模型，并追加一条状态
+记录供会话投影读取。Web 客户端通过 `useProjection('userAgentsStatus')` 读取该投影，
+把状态渲染在 `conversation.composer.dock`（composer 下方的 ambient 区域）。
+
+不补丁或替换任何 DSH 包，也不修改本 bundle 之外的任何配置文件。
+
+## 限制
+
+- 工作区标识使用会话记录的项目目录；通过 `cd` 临时改变工作目录不会改变归属。
+- 切换时追加的状态记录和消息替换会写入会话日志；这是让胶囊和模型视图保持一致的
+  代价。
+- 仅匹配两条内置的用户全局显示路径
+  （`~/.dsh/AGENTS.md`/`$DSH_HOME/AGENTS.md` 和
+  `~/.agents/AGENTS.md`/`$DSH_AGENTS_HOME/AGENTS.md`）。若某个项目文件的相对路径
+  恰好是这些字面名称之一，则不受影响。
+- 工作区指令预算提示仍可能提到用户全局路径；该提示不包含任何指令内容。
+- 段落解析依赖加载器的精确标题
+  （`Instructions from:`、`Additional instructions from:`、
+  `Updated instructions from:`、`Instructions removed:`）后跟一个空行。
+  逐字引用了这类标题行的项目 AGENTS.md 可能被错误切分。
+- 斜杠命令需要交互式命令平面（如 Web 客户端）。没有命令平面时，插件仍会加载，
+  但只有 pre-step 过滤器生效。状态胶囊需要 Web 客户端与会话投影服务。
+- 若当前 profile 未挂载 Host 存储域，开关会退化为仅内存状态，重启后不保留。
+
+## 安装
+
+插件 > 添加插件 > 选择本目录。
