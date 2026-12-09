@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "用户级 AGENTS.md 工作区开关",
-    "description": "新增 /user-agents [on|off|status] 命令，控制当前工作区是否注入用户级 ~/.dsh/AGENTS.md（及 ~/.agents/AGENTS.md）指令。设置按工作区持久化，重启后仍保留。项目级 AGENTS.md/CLAUDE.md 不受影响。输入框下方胶囊显示当前工作区的注入状态。"
+    "description": "新增 /user-agents [on|off|status] 命令，控制当前工作区是否注入用户级 ~/.dsh/AGENTS.md（及 ~/.agents/AGENTS.md）指令。设置按工作区持久化，重启后仍保留。项目级 AGENTS.md/CLAUDE.md 不受影响。输入框下方带状态色图标的轻量胶囊显示当前工作区的注入状态，悬停高亮，点击即可切换。"
   }
 }

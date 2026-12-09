@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "User AGENTS.md workspace switch",
-    "description": "Adds /user-agents [on|off|status] to control whether the user-level ~/.dsh/AGENTS.md (and ~/.agents/AGENTS.md) instructions are injected into the current workspace. The setting is durable per workspace and survives restarts. Project-level AGENTS.md/CLAUDE.md files stay active. A capsule below the composer shows the current workspace state."
+    "description": "Adds /user-agents [on|off|status] to control whether the user-level ~/.dsh/AGENTS.md (and ~/.agents/AGENTS.md) instructions are injected into the current workspace. The setting is durable per workspace and survives restarts. Project-level AGENTS.md/CLAUDE.md files stay active. A lightweight capsule with a status-colored icon below the composer shows the current workspace state; it highlights on hover and toggles on click."
   }
 }

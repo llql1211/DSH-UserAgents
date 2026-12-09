@@ -18,8 +18,11 @@
 开关按工作区持久化：同一工作区的新会话、以及 Harness 重启后都会沿用该设置。
 工作区以会话记录的项目目录（`session.header.cwd`）为标识。
 
-输入框下方的胶囊显示当前工作区的状态；鼠标悬停可看到切换命令提示。
-胶囊只负责显示，切换仍通过 `/user-agents` 命令完成。
+输入框下方的胶囊显示当前工作区的状态：平时没有边框和背景，带状态色的图标
+（开为绿色、关为橙色），字号与下方其他状态读数一致；鼠标悬停时整块胶囊会以
+圆角矩形高亮，像状态统计胶囊一样呈现"被选中"的效果。点击胶囊会在开、关之间
+切换（等价于执行 `/user-agents off` 或 `/user-agents on`），`/user-agents`
+命令仍然可用。
 
 ## 工作原理
 
@@ -32,7 +35,9 @@
 记录里同时保存可读的 `path` 便于检查，因此重启后仍可恢复。切换时，斜杠命令还会通过 Session surface
 替换改写已提交的指令消息，使之前的用户全局内容也不再到达模型，并追加一条状态
 记录供会话投影读取。Web 客户端通过 `useProjection('userAgentsStatus')` 读取该投影，
-把状态渲染在 `conversation.composer.dock`（composer 下方的 ambient 区域）。
+把状态渲染在 `conversation.composer.dock`（composer 下方的 ambient 区域）。胶囊点击时通过
+`ctx.remote.commands.execute()` 执行同一条 `/user-agents` 命令，因此切换入口与命令平面共用
+同一套逻辑，状态仍由 Host 投影驱动刷新。
 
 不补丁或替换任何 DSH 包，也不修改本 bundle 之外的任何配置文件。
 
