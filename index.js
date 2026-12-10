@@ -16,6 +16,11 @@
 
 import { createHash, randomUUID } from 'node:crypto'
 
+// Cordis activates a plugin only after these services are present. Without the
+// declaration the services can still be initializing when apply() runs, so the
+// projection was silently skipped and the Web capsule fell back to "on".
+export const inject = ['sessionProjections', 'storageDomain']
+
 const INSTRUCTIONS_SOURCE = 'agent-instructions'
 const SWITCH_SOURCE = 'user-agents-switch'
 const CLOSE_TAG = '</system-reminder>'
@@ -249,7 +254,7 @@ export async function apply(ctx) {
 
   /** Open the durable domain and seed the in-memory read cache. */
   async function openStore() {
-    const facility = ctx.get('storageDomain')
+    const facility = ctx.storageDomain
     if (facility === undefined) return
     const domain = await facility.open(domainSpec)
     const handle = domain.table(TABLE_NAME)
@@ -292,26 +297,21 @@ export async function apply(ctx) {
 
   // Publish the workspace state to Web clients through an ordinary session
   // projection. The Client reads it with useProjection('userAgentsStatus').
-  const projectionRegistry = ctx.get('sessionProjections')
-  if (projectionRegistry !== undefined) {
-    const registration = await projectionRegistry.register({
-      key: PROJECTION_KEY,
-      stateVersion: PROJECTION_VERSION,
-      stateSchema: statusSchema,
-      init: header => ({ enabled: !disabledKeys.has(keyOf(header.cwd)) }),
-      apply: (state, event) => {
-        if (event.type !== 'user/message') return state
-        const source = event.data?.source
-        if (source?.kind !== SWITCH_SOURCE || source.form !== 'status') return state
-        if (typeof source.enabled !== 'boolean') return state
-        return { enabled: source.enabled }
-      },
-      wire: { viewSchema: statusSchema, view: state => state },
-    })
-    ctx.effect(() => () => registration.dispose())
-  } else {
-    ctx.logger.warn('user-agents: session projections unavailable; capsule will not render')
-  }
+  const registration = await ctx.sessionProjections.register({
+    key: PROJECTION_KEY,
+    stateVersion: PROJECTION_VERSION,
+    stateSchema: statusSchema,
+    init: header => ({ enabled: !disabledKeys.has(keyOf(header.cwd)) }),
+    apply: (state, event) => {
+      if (event.type !== 'user/message') return state
+      const source = event.data?.source
+      if (source?.kind !== SWITCH_SOURCE || source.form !== 'status') return state
+      if (typeof source.enabled !== 'boolean') return state
+      return { enabled: source.enabled }
+    },
+    wire: { viewSchema: statusSchema, view: state => state },
+  })
+  ctx.effect(() => () => registration.dispose())
 
   // `prepend` makes this the outermost waterfall listener, so its post-next
   // work sees the instruction message the shipped loader folded into the

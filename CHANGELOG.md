@@ -21,6 +21,7 @@
 
 ### Fixed
 
+- 修复状态胶囊始终显示为「开」且点击后一直提示「改为 off」的问题：Host 插件未声明 `sessionProjections` 与 `storageDomain` 依赖，导致会话投影从未注册、胶囊读不到状态而回退默认值，工作区开关也未持久化。现在插件会等待这两个服务就绪后再注册投影并加载存储。
 - 修复状态胶囊不显示的问题：`ctx.slots.inject` 误传了 locale 命名空间而非目标 slot 名称，导致胶囊组件从未注册到输入框下方的状态栏。
 - 修复 `/user-agents on/off` 切换时因状态提示消息缺少 `surfaceOp` 标记导致的命令执行报错。
 
