@@ -30,8 +30,8 @@
 基线消息，其中包含两条链：用户全局链和项目链。本 bundle 注册了一个最外层的
 `agent/pre-step` 瀑布监听器，从新准入的指令消息中移除用户全局部分及其对账记录。
 
-开关状态保存在 DSH 的 Host 存储域（domain `user-agents-status`，默认文件
-`~/.dsh/storages/user-agents-status.json`）中，按工作区目录的哈希作为键，
+开关状态保存在 DSH 的 Host 存储域（domain `user_agents_status`，默认文件
+`~/.dsh/storages/user_agents_status.json`）中，按工作区目录的哈希作为键，
 记录里同时保存可读的 `path` 便于检查，因此重启后仍可恢复。切换时，斜杠命令还会通过 Session surface
 替换改写已提交的指令消息，使之前的用户全局内容也不再到达模型，并追加一条状态
 记录供会话投影读取。Web 客户端通过 `useProjection('userAgentsStatus')` 读取该投影，

@@ -25,7 +25,10 @@ const INSTRUCTIONS_SOURCE = 'agent-instructions'
 const SWITCH_SOURCE = 'user-agents-switch'
 const CLOSE_TAG = '</system-reminder>'
 
-const DOMAIN_NAME = 'user-agents-status'
+// Storage unit names must match /^[a-z][a-z0-9_]*$/; a hyphen makes the JSON
+// backend reject the descriptor as `malformed-medium`, which used to be
+// swallowed by openStore()'s catch and silently disable persistence.
+const DOMAIN_NAME = 'user_agents_status'
 const TABLE_NAME = 'workspaces'
 const PROJECTION_KEY = 'userAgentsStatus'
 const PROJECTION_VERSION = 1
