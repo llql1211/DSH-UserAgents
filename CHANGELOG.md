@@ -19,6 +19,8 @@
 
 ## [未发布]
 
+## [0.1.0] - 2026-12-10
+
 ### Fixed
 
 - 修复状态胶囊在下方统计读数延迟出现、或文字与其他 pill 重叠时不会收缩的问题：现在以完整「图标+文字」宽度为固定判定基准，测量时临时展开文字，观察按钮右缘到相邻读数/行尾的实际空间；收缩后自身只占图标宽度，空间恢复后自动展开。
@@ -39,3 +41,6 @@
 - 插件包名由 `@local/dsh-abcdefed` 改为 `@local/dsh-user-agents`，与仓库名保持一致；已安装的配置同步更新。
 - `README.md` 改为中文，便于中文用户阅读。
 - `/user-agents on/off/status` 的作用域从当前会话改为当前工作区；项目级指令仍不受影响。
+
+[未发布]: https://github.com/llql1211/DSH-UserAgents/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/llql1211/DSH-UserAgents/compare/15d01752b48271c3f93d63151e920a30f5123b00...v0.1.0

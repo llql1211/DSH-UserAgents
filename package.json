@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-user-agents",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Workspace-level switch and status capsule for user-level ~/.dsh/AGENTS.md injection",
   "type": "module",
